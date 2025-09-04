@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finance & Daily Life — Mini App</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#fff;--accent:#2563eb;--muted:#6b7280}
+    body{font-family:Inter,system-ui,Segoe UI,Arial; margin:0; background:var(--bg); color:#0f172a}
+    header{background:linear-gradient(90deg,#0ea5e9, #6366f1); color:white; padding:18px 20px}
+    .wrap{max-width:1100px;margin:18px auto;padding:0 16px}
+    h1{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+    .card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 6px 18px rgba(10,10,20,.06)}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8;font-size:14px}
+    button{background:var(--accent);color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .row{display:flex;gap:10px;align-items:center}
+    .spaced{display:flex;justify-content:space-between;align-items:center}
+    .list{max-height:220px;overflow:auto;margin-top:10px}
+    .item{padding:8px;border-radius:8px;border:1px dashed #eef3ff;margin-bottom:8px;background:#fbfdff}
+    .small{font-size:12px}
+    .pill{background:#eef2ff;color:#3730a3;padding:6px 8px;border-radius:999px;font-size:12px}
+    .center{display:flex;justify-content:center;align-items:center}
+    footer{max-width:1100px;margin:16px auto;padding:10px 16px;color:var(--muted);font-size:13px}
+    /* quick table */
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid #f1f5f9}
+    .danger{background:#fff1f2;color:#b91c1c;padding:6px 8px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap spaced">
+      <h1>Finance & Daily Life — Mini Web App</h1>
+      <div class="pill">Local & Offline — Saves in your browser</div>
+    </div>
+    <!-- Highlighted user info -->
+    <div class="wrap" style="padding:12px 16px 18px;">
+      <div style="background:linear-gradient(90deg,#fff7ed,#fff1f2);border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;border:1px solid rgba(0,0,0,0.04)">
+        <div style="font-weight:700;color:#b91c1c">🔖</div>
+        <div>
+          <div style="font-weight:700;color:#111827">Tulasi Gohil</div>
+          <div style="font-size:13px;color:#6b7280">EN.N: 240905040031 — <span style="font-weight:600;color:#0ea5e9">Highlighted</span></div>
+        </div>
+        <div style="margin-left:auto;padding:6px 10px;background:#fff; border-radius:8px;box-shadow:0 6px 18px rgba(10,10,20,.04);font-weight:600">Visible in app</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <!-- Expense Manager -->
+      <div class="card">
+        <h2>Expense Manager</h2>
+        <p class="muted">Add income or expenses. Tracks balance and history.</p>
+        <div style="display:grid;grid-template-columns:1fr 100px;gap:10px;margin-top:8px">
+          <div>
+            <label>Type</label>
+            <select id="expType"><option value="expense">Expense</option><option value="income">Income</option></select>
+          </div>
+          <div>
+            <label>Amount</label>
+            <input id="expAmount" type="number" placeholder="0" />
+          </div>
+        </div>
+        <label style="margin-top:8px">Category</label>
+        <input id="expCategory" placeholder="e.g., Groceries, Rent" />
+        <label style="margin-top:8px">Note</label>
+        <input id="expNote" placeholder="optional" />
+        <div class="row" style="margin-top:8px">
+          <button id="addExpBtn">Add</button>
+          <button id="clearExp" style="background:#ef4444">Clear All</button>
+          <div style="margin-left:auto" class="muted">Balance: <strong id="balance">0</strong></div>
+        </div>
+
+        <div class="list" id="expList"></div>
+      </div>
+
+      <!-- Savings & Goals -->
+      <div class="card">
+        <h2>Savings Goal Tracker</h2>
+        <p class="muted">Create goals and add savings towards them.</p>
+        <label>Goal name</label>
+        <input id="goalName" placeholder="e.g., New phone" />
+        <label>Target amount</label>
+        <input id="goalTarget" type="number" placeholder="0" />
+        <div class="row" style="margin-top:8px">
+          <button id="createGoal">Create Goal</button>
+          <button id="clearGoals" style="background:#ef4444">Clear Goals</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <h3 class="small">Your Goals</h3>
+          <div id="goalsList" class="list"></div>
+        </div>
+      </div>
+
+      <!-- Kirana Store (Hyperlocal) -->
+      <div class="card">
+        <h2>Online Kirana (Demo)</h2>
+        <p class="muted">Simple product catalog & cart for small-town stores.</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="searchProd" placeholder="Search product" />
+          <button id="addSample">Add Sample Products</button>
+        </div>
+        <div style="margin-top:8px">
+          <h3 class="small">Products</h3>
+          <div id="prodList" class="list"></div>
+        </div>
+        <div style="margin-top:8px">
+          <h3 class="small">Cart</h3>
+          <div id="cartList" class="list"></div>
+          <div class="row" style="margin-top:8px">
+            <div class="muted">Total: ₹<span id="cartTotal">0</span></div>
+            <button id="checkout" style="margin-left:auto">Checkout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bill Reminder & EMI -->
+      <div class="card">
+        <h2>Bill Reminder & EMI Calculator</h2>
+        <label>Bill name</label>
+        <input id="billName" placeholder="Electricity" />
+        <label>Due date</label>
+        <input id="billDate" type="date" />
+        <label>Amount (₹)</label>
+        <input id="billAmt" type="number" />
+        <div class="row" style="margin-top:8px">
+          <button id="addBill">Add Reminder</button>
+          <button id="clearBills" style="background:#ef4444">Clear All</button>
+        </div>
+
+        <div style="margin-top:10px">
+          <h3 class="small">Upcoming Bills</h3>
+          <div id="billList" class="list"></div>
+        </div>
+
+        <hr />
+        <h3>EMI Calculator</h3>
+        <label>Loan amount (₹)</label>
+        <input id="loanAmt" type="number" />
+        <label>Annual interest rate (%)</label>
+        <input id="loanRate" type="number" step="0.01" />
+        <label>Tenure (months)</label>
+        <input id="loanTenure" type="number" />
+        <div class="row" style="margin-top:8px">
+          <button id="calcEmi">Calculate EMI</button>
+          <div style="margin-left:auto" class="muted">EMI: <strong id="emiRes">0</strong></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="center">Tip: This is a demo app. Data is stored only in your browser's local storage.</footer>
+
+  <script>
+    /* === Utilities & Persistence === */
+    const db = {
+      get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},
+      set(k,v){localStorage.setItem(k, JSON.stringify(v))},
+      clear(k){localStorage.removeItem(k)}
+    }
+
+    /* === Expense Manager === */
+    let expenses = db.get('expenses')||[]
+    function renderExpenses(){
+      const list = document.getElementById('expList'); list.innerHTML=''
+      let balance=0
+      expenses.slice().reverse().forEach((e, i)=>{
+        const el=document.createElement('div'); el.className='item'
+        el.innerHTML = `<div class=spaced><div><strong>${e.type=='income'?'+':'-'} ₹${Number(e.amount).toFixed(2)}</strong> <span class=small>(${e.category||'misc'})</span><div class=muted>${e.note||''}</div></div><div><button data-i=${i} class='del'>Delete</button></div></div>`
+        list.appendChild(el)
+        balance += (e.type=='income'?1:-1)*Number(e.amount)
+      })
+      document.getElementById('balance').innerText = '₹' + balance.toFixed(2)
+      db.set('expenses', expenses)
+    }
+
+    document.getElementById('addExpBtn').addEventListener('click', ()=>{
+      const type=document.getElementById('expType').value
+      const amount=Number(document.getElementById('expAmount').value)
+      const category=document.getElementById('expCategory').value
+      const note=document.getElementById('expNote').value
+      if(!amount || amount<=0){alert('Enter a valid amount'); return}
+      expenses.push({type,amount,category,note,ts:Date.now()})
+      document.getElementById('expAmount').value=''
+      document.getElementById('expCategory').value=''
+      document.getElementById('expNote').value=''
+      renderExpenses()
+      updateGoalsFromExpense(amount, type)
+    })
+
+    document.getElementById('expList').addEventListener('click', e=>{
+      if(e.target.classList.contains('del')){
+        const i=Number(e.target.dataset.i)
+        // actual index in array (we rendered reversed)
+        const realIdx = expenses.length-1-i
+        expenses.splice(realIdx,1)
+        renderExpenses()
+      }
+    })
+    document.getElementById('clearExp').addEventListener('click', ()=>{if(confirm('Clear all expenses?')){expenses=[]; db.clear('expenses'); renderExpenses()}})
+    renderExpenses()
+
+    /* === Goals === */
+    let goals = db.get('goals')||[]
+    function renderGoals(){
+      const el=document.getElementById('goalsList'); el.innerHTML=''
+      goals.forEach((g,idx)=>{
+        const percent = g.target? Math.min(100, (g.saved/g.target*100).toFixed(1)) : 0
+        const node=document.createElement('div'); node.className='item'
+        node.innerHTML = `<div><strong>${g.name}</strong> <div class=muted>Target: ₹${Number(g.target).toFixed(2)} | Saved: ₹${Number(g.saved).toFixed(2)} (${percent}%)</div></div>
+          <div style="margin-top:8px;display:flex;gap:8px"><input placeholder='Add amount' type='number' class='addAmt' data-i='${idx}' /><button class='addSave' data-i='${idx}'>Add</button><button class='remGoal' data-i='${idx}' style='background:#ef4444'>Remove</button></div>`
+        el.appendChild(node)
+      })
+      db.set('goals',goals)
+    }
+
+    document.getElementById('createGoal').addEventListener('click', ()=>{
+      const name=document.getElementById('goalName').value||'Untitled'
+      const target=Number(document.getElementById('goalTarget').value)||0
+      if(!target || target<=0){alert('Enter valid target');return}
+      goals.push({name,target,saved:0})
+      document.getElementById('goalName').value=''
+      document.getElementById('goalTarget').value=''
+      renderGoals()
+    })
+
+    document.getElementById('goalsList').addEventListener('click', e=>{
+      if(e.target.classList.contains('addSave')){
+        const i=Number(e.target.dataset.i)
+        const input = e.target.parentElement.querySelector('.addAmt')
+        const val = Number(input.value)
+        if(!val || val<=0){alert('Enter amount');return}
+        goals[i].saved += val
+        input.value=''
+        renderGoals()
+      } else if(e.target.classList.contains('remGoal')){
+        const i=Number(e.target.dataset.i)
+        if(confirm('Remove this goal?')){goals.splice(i,1); renderGoals()}
+      }
+    })
+
+    document.getElementById('clearGoals').addEventListener('click', ()=>{if(confirm('Clear all goals?')){goals=[]; db.clear('goals'); renderGoals()}})
+    renderGoals()
+
+    // Optional tiny integration: when expense added and type is income, auto-add to first goal
+    function updateGoalsFromExpense(amount, type){
+      // if user marks income and there is at least one goal, add small portion automatically
+      if(type==='income' && goals.length>0){
+        goals[0].saved += Number(amount)*0.2 // auto-save 20% of income to first goal
+        db.set('goals',goals)
+        renderGoals()
+      }
+    }
+
+    /* === Kirana Store === */
+    let products = db.get('products') || []
+    let cart = db.get('cart') || []
+    function renderProducts(filter=''){
+      const el=document.getElementById('prodList'); el.innerHTML=''
+      const list = products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()))
+      list.forEach((p, i)=>{
+        const node=document.createElement('div'); node.className='item'
+        node.innerHTML = `<div class=spaced><div><strong>${p.name}</strong><div class=muted>₹${p.price.toFixed(2)} | ${p.unit}</div></div><div><button data-i='${i}' class='addToCart'>Add</button></div></div>`
+        el.appendChild(node)
+      })
+    }
+    function renderCart(){
+      const el=document.getElementById('cartList'); el.innerHTML=''
+      let total=0
+      cart.forEach((c,i)=>{
+        total += c.price*c.qty
+        const node=document.createElement('div'); node.className='item'
+        node.innerHTML = `<div class=spaced><div><strong>${c.name}</strong><div class=muted>₹${c.price.toFixed(2)} x ${c.qty} = ₹${(c.price*c.qty).toFixed(2)}</div></div><div><button data-i='${i}' class='inc'>+</button><button data-i='${i}' class='dec'>-</button><button data-i='${i}' class='rem' style='background:#ef4444'>Remove</button></div></div>`
+        el.appendChild(node)
+      })
+      document.getElementById('cartTotal').innerText = total.toFixed(2)
+      db.set('cart',cart)
+    }
+
+    document.getElementById('addSample').addEventListener('click', ()=>{
+      products = [
+        {name:'Atta (5kg)', price:320, unit:'pack'},
+        {name:'Rice (5kg)', price:400, unit:'pack'},
+        {name:'Sugar (1kg)', price:50, unit:'kg'},
+        {name:'Milk (1L)', price:55, unit:'ltr'},
+        {name:'Tea (250g)', price:120, unit:'pkt'}
+      ]
+      db.set('products',products)
+      renderProducts()
+    })
+
+    document.getElementById('searchProd').addEventListener('input', e=>{renderProducts(e.target.value)})
+
+    document.getElementById('prodList').addEventListener('click', e=>{
+      if(e.target.classList.contains('addToCart')){
+        const i=Number(e.target.dataset.i)
+        const p = products[i]
+        const found = cart.find(x=>x.name===p.name)
+        if(found) found.qty++
+        else cart.push({...p, qty:1})
+        renderCart()
+      }
+    })
+
+    document.getElementById('cartList').addEventListener('click', e=>{
+      const i=Number(e.target.dataset.i)
+      if(e.target.classList.contains('inc')){cart[i].qty++; renderCart()}
+      else if(e.target.classList.contains('dec')){cart[i].qty = Math.max(1, cart[i].qty-1); renderCart()}
+      else if(e.target.classList.contains('rem')){cart.splice(i,1); renderCart()}
+    })
+
+    document.getElementById('checkout').addEventListener('click', ()=>{
+      if(cart.length===0){alert('Cart is empty')} else {
+        alert('Checkout simulated. Total: ₹'+document.getElementById('cartTotal').innerText)
+        cart=[]; renderCart()
+      }
+    })
+
+    renderProducts(); renderCart()
+
+    /* === Bills & EMI === */
+    let bills = db.get('bills')||[]
+    function renderBills(){
+      const el=document.getElementById('billList'); el.innerHTML=''
+      const now = new Date()
+      bills.forEach((b,i)=>{
+        const d = new Date(b.date)
+        const days = Math.ceil((d - now)/(1000*60*60*24))
+        const node=document.createElement('div'); node.className='item'
+        node.innerHTML = `<div class=spaced><div><strong>${b.name}</strong><div class=muted>₹${Number(b.amount).toFixed(2)} | Due: ${d.toLocaleDateString()} ${days>=0? ' ('+days+' days)':''}</div></div><div><button data-i='${i}' class='paid'>Mark Paid</button><button data-i='${i}' class='delbill' style='background:#ef4444'>Delete</button></div></div>`
+        el.appendChild(node)
+      })
+      db.set('bills',bills)
+    }
+
+    document.getElementById('addBill').addEventListener('click', ()=>{
+      const name=document.getElementById('billName').value||'Bill'
+      const date=document.getElementById('billDate').value
+      const amount=Number(document.getElementById('billAmt').value)||0
+      if(!date || amount<=0){alert('Enter valid date and amount');return}
+      bills.push({name,date,amount})
+      document.getElementById('billName').value=''; document.getElementById('billDate').value=''; document.getElementById('billAmt').value=''
+      renderBills()
+    })
+
+    document.getElementById('billList').addEventListener('click', e=>{
+      if(e.target.classList.contains('paid')){
+        const i=Number(e.target.dataset.i)
+        alert('Marked as paid (simulation)')
+        bills.splice(i,1); renderBills()
+      } else if(e.target.classList.contains('delbill')){
+        const i=Number(e.target.dataset.i)
+        if(confirm('Delete this reminder?')){bills.splice(i,1); renderBills()}
+      }
+    })
+    document.getElementById('clearBills').addEventListener('click', ()=>{if(confirm('Clear all bills?')){bills=[]; db.clear('bills'); renderBills()}})
+    renderBills()
+
+    // EMI calc
+    document.getElementById('calcEmi').addEventListener('click', ()=>{
+      const P = Number(document.getElementById('loanAmt').value)
+      const rAnnual = Number(document.getElementById('loanRate').value)
+      const n = Number(document.getElementById('loanTenure').value)
+      if(!P || !rAnnual || !n){alert('Enter valid loan, rate and tenure'); return}
+      const r = rAnnual/100/12
+      const emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1)
+      document.getElementById('emiRes').innerText = '₹' + emi.toFixed(2)
+    })
+
+    /* small: prompt when bills due within 2 days */
+    function checkDueSoon(){
+      const now = new Date();
+      bills.forEach(b=>{
+        const d=new Date(b.date)
+        const diff = (d-now)/(1000*60*60*24)
+        if(diff>=0 && diff<2){
+          console.log('Reminder: bill due soon', b.name)
+          // simple in-page notification (non-intrusive)
+          const banner = document.createElement('div'); banner.className='card'; banner.style.position='fixed'; banner.style.right='18px'; banner.style.bottom='18px'; banner.style.zIndex=999; banner.innerHTML=`<strong>Bill due soon:</strong> ${b.name} ₹${b.amount} due ${d.toLocaleDateString()} <button style='margin-left:8px' onclick='this.parentNode.remove()'>Dismiss</button>`
+          document.body.appendChild(banner)
+        }
+      })
+    }
+    checkDueSoon()
+
+  </script>
+</body>
+</html>
